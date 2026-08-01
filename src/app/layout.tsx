@@ -7,7 +7,7 @@ import "@fontsource/plus-jakarta-sans/800.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Método Multiplicador de Visitas™ | Diagnóstico Gratuito",
+  title: "Método Multiplicador de Vendas | Diagnóstico Gratuito",
   description:
     "Descubra o principal gargalo da sua loja no Mercado Livre e aprenda a aumentar a exposição dos seus anúncios sem depender de anúncios pagos.",
   keywords: [
@@ -15,10 +15,10 @@ export const metadata: Metadata = {
     "aumentar visitas",
     "anúncios",
     "vendas",
-    "Método Multiplicador de Visitas",
+    "Método Multiplicador de Vendas",
   ],
   openGraph: {
-    title: "Método Multiplicador de Visitas™",
+    title: "Método Multiplicador de Vendas",
     description:
       "Descubra o gargalo da sua loja e aumente suas oportunidades de venda.",
     type: "website",

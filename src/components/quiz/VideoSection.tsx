@@ -3,6 +3,7 @@
 import dynamic from "next/dynamic";
 import { motion } from "framer-motion";
 import { Check, Lock, TrendingUp } from "lucide-react";
+import { COURSE_NAME } from "@/lib/constants";
 import { useVturbWatchProgress } from "@/hooks/useVturbWatchProgress";
 
 const VturbPlayer = dynamic(() => import("@/components/VturbPlayer"), {
@@ -45,8 +46,7 @@ export function VideoSection({ onContinue }: VideoSectionProps) {
             Veja como consegui aumentar o faturamento da minha loja
           </h1>
           <p className="mx-auto mt-2.5 max-w-md text-pretty text-[14px] leading-relaxed text-slate-500 sm:text-[15px]">
-            Assista a este vídeo rápido para entender como nasceu o Método
-            Multiplicador de Visitas™.
+            Assista a este vídeo rápido para entender como nasceu o {COURSE_NAME}.
           </p>
         </div>
 

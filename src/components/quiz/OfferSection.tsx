@@ -23,7 +23,7 @@ import { PrimaryButton } from "./PrimaryButton";
 
 const LEARN_ITEMS = [
   {
-    title: "Método Multiplicador de Visitas™",
+    title: COURSE_NAME,
     description: "Aprenda toda a estratégia passo a passo.",
   },
   {
@@ -263,7 +263,7 @@ export function OfferSection() {
                 href={CHECKOUT_URL}
                 className="text-[15px] leading-snug transition-shadow duration-300 hover:shadow-2xl hover:shadow-brand-600/30"
               >
-                Quero aprender o Método Multiplicador de Visitas™
+                Quero aprender o {COURSE_NAME}
               </PrimaryButton>
             </motion.div>
           </div>

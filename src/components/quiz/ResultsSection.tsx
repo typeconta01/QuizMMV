@@ -120,7 +120,7 @@ export function ResultsSection({ revenueId }: ResultsSectionProps) {
           <MetricRow
             currentLabel="Hoje"
             currentValue={`${formatNumber(projection.currentVisits)} visitas`}
-            potentialLabel="Aplicando o Método Multiplicador de Visitas™"
+            potentialLabel={`Aplicando o ${COURSE_NAME}`}
             potentialValue={`${formatNumber(projection.potentialVisits)} visitas`}
           />
           <div className="mt-4 h-44 w-full sm:h-48">

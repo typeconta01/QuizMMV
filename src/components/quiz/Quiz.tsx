@@ -2,7 +2,7 @@
 
 import { useCallback, useEffect, useState } from "react";
 import dynamic from "next/dynamic";
-import { QUIZ_STEPS, TOTAL_STEPS } from "@/lib/constants";
+import { QUIZ_STEPS, TOTAL_STEPS, COURSE_NAME } from "@/lib/constants";
 import type { Direction, QuizAnswers } from "@/lib/types";
 import { AnimatedTransition } from "./AnimatedTransition";
 import { QuizHeader } from "./QuizHeader";
@@ -172,7 +172,7 @@ export function Quiz() {
 
       <footer className="border-t border-slate-100/80 py-3 text-center">
         <p className="text-[11px] text-slate-400">
-          © {new Date().getFullYear()} Método Multiplicador de Visitas™ · Todos
+          © {new Date().getFullYear()} {COURSE_NAME} · Todos
           os direitos reservados
         </p>
       </footer>

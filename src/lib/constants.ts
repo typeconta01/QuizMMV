@@ -8,7 +8,7 @@ export {
 /** URL de checkout / pagamento do curso. */
 export const CHECKOUT_URL = "#checkout";
 
-export const COURSE_NAME = "Método Multiplicador de Visitas™";
+export const COURSE_NAME = "Método Multiplicador de Vendas";
 export const COURSE_PRICE = "19,90";
 export const COURSE_OLD_PRICE = "197,00";
 
