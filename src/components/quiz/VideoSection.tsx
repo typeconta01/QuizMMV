@@ -61,30 +61,23 @@ export function VideoSection({ onContinue }: VideoSectionProps) {
       </motion.div>
 
       <div className="mt-6">
-        <motion.button
-          type="button"
-          onClick={handleContinue}
-          disabled={!videoCompleted}
-          aria-disabled={!videoCompleted}
-          whileHover={videoCompleted ? { scale: 1.015 } : undefined}
-          whileTap={videoCompleted ? { scale: 0.985 } : undefined}
-          className={`relative inline-flex w-full items-center justify-center gap-2 rounded-2xl px-6 py-4 text-base font-semibold transition-all duration-200 focus-visible:outline-none focus-visible:ring-4 ${
-            videoCompleted
-              ? "cursor-pointer bg-brand-600 text-white shadow-lg shadow-brand-600/20 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/25 focus-visible:ring-brand-200"
-              : "cursor-not-allowed bg-brand-300 text-white opacity-70 focus-visible:ring-transparent"
-          }`}
-        >
-          {videoCompleted ? (
-            <>
-              <Check className="h-5 w-5" strokeWidth={2.5} />
-              Continuar para meu diagnóstico
-            </>
-          ) : (
-            "Assista ao vídeo completo para continuar"
-          )}
-        </motion.button>
+        {videoCompleted && (
+          <motion.button
+            type="button"
+            initial={{ opacity: 0, y: 8 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
+            onClick={handleContinue}
+            whileHover={{ scale: 1.015 }}
+            whileTap={{ scale: 0.985 }}
+            className="relative inline-flex w-full cursor-pointer items-center justify-center gap-2 rounded-2xl bg-brand-600 px-6 py-4 text-base font-semibold text-white shadow-lg shadow-brand-600/20 transition-all duration-200 hover:bg-brand-700 hover:shadow-xl hover:shadow-brand-600/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"
+          >
+            <Check className="h-5 w-5" strokeWidth={2.5} />
+            Continuar para meu diagnóstico
+          </motion.button>
+        )}
 
-        <p className="mt-3 text-center text-sm text-slate-400">
+        <p className={`text-center text-sm text-slate-400 ${videoCompleted ? "mt-3" : ""}`}>
           {videoCompleted
             ? "Seu diagnóstico está liberado."
             : playerReady

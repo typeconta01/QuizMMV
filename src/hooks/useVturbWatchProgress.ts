@@ -8,7 +8,8 @@ import {
   type ResolvedVturb,
 } from "@/lib/vturb";
 
-const VIDEO_COMPLETED_KEY = "mmv-video-completed";
+const VIDEO_COMPLETED_KEY = `mmv-video-completed-${VTURB_PLAYER_ID}`;
+const MIN_WATCHABLE_DURATION = 10;
 
 type UseVturbWatchProgressResult = {
   videoCompleted: boolean;
@@ -42,6 +43,7 @@ export function useVturbWatchProgress(): UseVturbWatchProgressResult {
   const [videoCompleted, setVideoCompleted] = useState(false);
   const [playerReady, setPlayerReady] = useState(false);
   const watchedRef = useRef(false);
+  const hasPlayedRef = useRef(false);
   const attachedRef = useRef(false);
   const resolvedRef = useRef<ResolvedVturb | null>(null);
   const rafRef = useRef<number | null>(null);
@@ -73,6 +75,17 @@ export function useVturbWatchProgress(): UseVturbWatchProgressResult {
       if (cancelled || watchedRef.current) return;
       const resolved = resolvedRef.current;
       if (!resolved) return;
+
+      const currentTime = resolved.getCurrentTime();
+      if (currentTime > 0.5) {
+        hasPlayedRef.current = true;
+      }
+
+      if (!hasPlayedRef.current) return;
+
+      const duration = resolved.getDuration();
+      if (duration < MIN_WATCHABLE_DURATION) return;
+
       if (isPlaybackFinished(resolved)) {
         markWatched();
       }
@@ -99,13 +112,16 @@ export function useVturbWatchProgress(): UseVturbWatchProgressResult {
       if (typeof resolved.host.on === "function") {
         resolved.host.on("timeupdate", checkProgress);
         try {
-          resolved.host.on("ended", markWatched);
+          resolved.host.on("ended", () => {
+            if (hasPlayedRef.current) markWatched();
+          });
         } catch {
           // ignore
         }
       }
 
       resolved.host.addEventListener("video:play", () => {
+        hasPlayedRef.current = true;
         startProgressLoop();
         checkProgress();
       });
