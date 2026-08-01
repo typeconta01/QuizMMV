@@ -14,10 +14,10 @@
  * - instance.on("timeupdate") pode NÃO existir; preferir addEventListener + leitura ao vivo
  */
 
-export const VTURB_PLAYER_ID = "vid-6a5299333d8ea0afcdc81ba3";
-export const VTURB_SCRIPT_ID = "vturb-player-script-6a5299333d8ea0afcdc81ba3";
+export const VTURB_PLAYER_ID = "vid-6a6e2f45d0c58d8796a9cc64";
+export const VTURB_SCRIPT_ID = "vturb-player-script-6a6e2f45d0c58d8796a9cc64";
 export const VTURB_SCRIPT_SRC =
-  "https://scripts.converteai.net/41b085ac-d999-4a11-a0d5-ff849e26383e/players/6a5299333d8ea0afcdc81ba3/v4/player.js";
+  "https://scripts.converteai.net/1802eeca-9052-45c6-a497-ca8a9efbe07b/players/6a6e2f45d0c58d8796a9cc64/v4/player.js";
 
 export type VturbEntry = {
   instance?: VturbHost;
