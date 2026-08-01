@@ -6,7 +6,8 @@ export {
 } from "./vturb";
 
 /** URL de checkout / pagamento do curso. */
-export const CHECKOUT_URL = "#checkout";
+export const CHECKOUT_URL =
+  "https://pay.hotmart.com/S106933364X?off=o8ur5nsp&checkoutMode=10";
 
 export const COURSE_NAME = "Método Multiplicador de Vendas";
 export const COURSE_PRICE = "19,90";
