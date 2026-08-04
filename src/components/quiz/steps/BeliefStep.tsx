@@ -27,7 +27,7 @@ export function BeliefStep({ value, onSelect }: BeliefStepProps) {
   return (
     <QuizCard
       title="Depois de assistir ao vídeo..."
-      description="Você acredita que aumentar a exposição dos anúncios pode gerar mais oportunidades de venda?"
+      description="Você acredita que também consegue dobrar o seu faturamento?"
     >
       <div className="flex flex-col gap-3">
         {OPTIONS.map((option) => (
