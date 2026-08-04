@@ -13,7 +13,7 @@ export const CHECKOUT_URL =
 export const META_PIXEL_ID = "2461928627608517";
 
 export const COURSE_NAME = "Método Multiplicador de Vendas";
-export const COURSE_PRICE = "19,90";
+export const COURSE_PRICE = "49,90";
 export const COURSE_OLD_PRICE = "197,00";
 
 export const TOTAL_STEPS = 9;
