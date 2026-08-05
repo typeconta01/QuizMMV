@@ -10,7 +10,7 @@ export const CHECKOUT_URL =
   "https://pay.hotmart.com/S106933364X?off=o8ur5nsp&checkoutMode=10";
 
 /** Meta (Facebook) Pixel ID. */
-export const META_PIXEL_ID = "2461928627608517";
+export const META_PIXEL_ID = "1027089623063050";
 
 export const COURSE_NAME = "Método Multiplicador de Vendas";
 export const COURSE_PRICE = "49,90";
